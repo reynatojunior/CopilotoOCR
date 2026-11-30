@@ -2,7 +2,7 @@
 
 **Projeto:** CoPilotoOCR
 **Data:** 30/11/2026
-**Status:** implementação e testes concluídos; aprovação para commit/push pendente
+**Status:** implementação, testes, commit e push concluídos
 
 ## Objetivo
 
@@ -99,8 +99,8 @@ O aviso do `TestClient` não causou falha e será reavaliado quando o ecossistem
 - [x] Lint, verificação de dependências e compilação executados.
 - [x] Swagger disponível via FastAPI em `/docs` durante a execução local.
 - [x] Nenhum dado real, peso OCR ou chamada externa de inferência utilizado.
-- [ ] `PROGRESSO.md` atualizado após aprovação explícita.
-- [ ] Commit e push do primeiro estado executados após autorização explícita.
+- [x] `PROGRESSO.md` atualizado após aprovação explícita.
+- [x] Primeiro commit e push executados após autorização explícita.
 
 ## Perguntas para banca
 
@@ -116,5 +116,6 @@ Etapa 03: gerar documentos sintéticos e ground truth reproduzíveis, com marca 
 
 ## Status de aprovação
 
-**Etapa 02:** tecnicamente concluída, sem commit/push.
-**Aguardando:** aprovação humana para atualizar `PROGRESSO.md`, revisar o diff, fazer verificações finais e criar o primeiro commit/push no remoto privado.
+**Etapa 02:** concluída, commitada e publicada.
+**Commit inicial:** `a29b501ee4bf5abdafbbec63694c5c83ceffcf26` em `origin/main`.
+**Próximo gate:** nova autorização humana para iniciar a Etapa 03.

@@ -2,7 +2,7 @@
 
 **Projeto:** CoPilotoOCR
 **Data:** 30/11/2026
-**Status:** diagnóstico executado; aprovação da Etapa 02 pendente
+**Status:** diagnóstico executado; Etapa 02 autorizada e publicada
 
 ## Objetivo
 
@@ -68,8 +68,8 @@ Não há bloqueio crítico para iniciar a Etapa 02, mas a versão final do Pytho
 - [x] Presença de venv e imports verificada sem reutilizar o ambiente do projeto existente.
 - [x] Escopo, alternativas, riscos e dependências registrados.
 - [x] Nenhuma implementação de OCR, download de pesos, remoto ou commit realizado.
-- [ ] Aprovação explícita para iniciar a Etapa 02.
-- [ ] Primeiro commit e push ainda não autorizados/executados.
+- [x] Aprovação explícita para iniciar a Etapa 02 recebida.
+- [x] Primeiro commit e push executados após revisão e autorização.
 
 ## Plano da próxima etapa — Etapa 02
 
@@ -114,4 +114,4 @@ Criar a estrutura Python mínima do projeto, o ambiente virtual próprio, depend
 ## Status de aprovação
 
 **Etapa 01:** executada e documentada.
-**Etapa 02:** aguardando autorização explícita para implementação.
+**Etapa 02:** autorizada, testada, commitada e publicada.
