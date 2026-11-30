@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 10 acrescenta medição reproduzível em fixtures sintéticas ao endpoint completo: CER/WER dos candidatos por campo, exact match do JSON, latência e falhas por condição. O endpoint continua retornando extração parcial para revisão humana.
+A Etapa 11 acrescenta uma interface Angular Material local para enviar imagens sintéticas, ver a prévia e revisar/confirmar os campos antes de baixar um JSON. O experimento reproduzível da Etapa 10 e o endpoint de extração continuam disponíveis.
 
 ## Execução local
 
@@ -21,6 +21,22 @@ Abra `http://127.0.0.1:8000/docs` para o Swagger ou consulte:
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/health
 ```
+
+## Upload da foto na interface
+
+Prepare os pesos OCR conforme a seção abaixo. Para usar a interface, inicie o backend local em `8101` e, em outro terminal, o Angular em `4301`:
+
+```powershell
+& .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8101
+```
+
+```powershell
+cd frontend
+npm ci
+npm run start
+```
+
+Abra `http://127.0.0.1:4301`, escolha uma imagem JPEG/PNG fictícia (por exemplo, `tests/fixtures/synthetic/ajuste/doc-001.png`), selecione o lado e clique em **Analisar imagem**. Revise/edite os campos e confirme a revisão para baixar o JSON. Se a leitura falhar ou vier incompleta, escolha **Reenviar foto** ou **Preencher manualmente**. O [guia do frontend](frontend/README.md) contém os testes e limites. O projeto permanece independente do CoPiloto PMERJ; não há envio automático para o cadastro.
 
 ## Testes e lint
 
@@ -42,6 +58,8 @@ Gere novamente o conjunto limpo, com seed fixa e splits separados:
 O conjunto versionado contém 12 documentos fictícios (`8 ajuste` e `4 avaliacao`), cada um com PNG, ground truth JSON e transcrição de referência. Todos exibem `SEM VALIDADE` e não reproduzem documento oficial.
 
 O serviço deve permanecer limitado a `localhost` durante o desenvolvimento. Fixtures, uploads, pesos e resultados locais não devem ser versionados.
+
+O parser também possui regras experimentais para dois layouts de identidade: carteira antiga com `REGISTRO GERAL`/`REGISTRO CIVIL` e cartão com campos `NOME`, `RG/UF`, CPF, data e filiação. O suporte é parcial e mantém revisão obrigatória; CPF inválido fica como candidato/aviso e não é corrigido por adivinhação. Imagens pessoais usadas em testes locais não fazem parte do repositório.
 
 ## PaddleOCR local
 
@@ -107,7 +125,7 @@ O checkpoint detalhado fica em `results/etapa-10/runs.jsonl` (ignorado pelo Git)
 
 `POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes do OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG e pixels. Em seguida aplica EXIF/CLAHE, faz OCR local na matriz em memória e retorna JSON conforme o schema `1.0`, inclusive quando a extração é parcial. O tipo fica `unknown` até ser confirmado e a revisão humana é obrigatória.
 
-O limite de inferência é uma por processo. Motor ocupado retorna `429`; pesos/motor indisponíveis, `503`; timeout, `504`; falha interna, `500` sem stack trace. O timeout padrão é 90 segundos (`COPILOTO_OCR_TIMEOUT_SECONDS`). O arquivo multipart pode ser temporariamente descarregado em disco pelo framework para uploads maiores e é fechado ao fim da requisição; a aplicação não grava imagem nem resultados. Execute o smoke real:
+O limite de inferência é uma por processo. Motor ocupado retorna `429`; pesos/motor indisponíveis, `503`; timeout, `504`; falha interna, `500` sem stack trace. O timeout padrão é 180 segundos (`COPILOTO_OCR_TIMEOUT_SECONDS`). O arquivo multipart pode ser temporariamente descarregado em disco pelo framework para uploads maiores e é fechado ao fim da requisição; a aplicação não grava imagem nem resultados. Execute o smoke real:
 
 ```powershell
 & .\.venv\Scripts\python.exe -m scripts.smoke_endpoint `

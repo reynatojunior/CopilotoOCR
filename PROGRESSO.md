@@ -120,4 +120,18 @@
 
 ## Próxima ação
 
-A Etapa 11 — interface Angular Material — é opcional no plano e requer decisão de implementá-la ou adiá-la.
+## Etapa 11 — Interface Angular Material e revisão manual
+
+- Status: concluída tecnicamente; publicação autorizada pelo responsável.
+- Entrega: interface Angular Material local com upload JPEG/PNG, prévia, seleção de lado, revisão/editoração dos campos, alertas, confirmação humana e download JSON.
+- Fluxo de baixa confiança: erro de arquivo é distinguido de falha OCR; leitura incompleta, ambígua ou com score baixo oferece reenvio da foto ou preenchimento manual. Entrada manual registra `entry_mode` e `validation_status: not_validated`.
+- Layouts adicionais: regras experimentais para CNH, carteira antiga de identidade e cartão de identidade/CIN. CPF inválido permanece candidato para revisão e não é corrigido automaticamente.
+- Resultados: 68 testes Python aprovados; 7 testes unitários Angular aprovados; E2E de upload real, leitura incompleta, baixa confiança, reenvio, arquivo incompatível e viewport móvel aprovados; Ruff, compilação Python, build Angular e auditoria de produção npm aprovados.
+- Validação local das duas imagens fornecidas: a carteira antiga retornou nome, CPF candidato e Registro Geral; o cartão retornou nome, RG, data e duas filiações, com CPF inválido sinalizado.
+- Privacidade: imagens pessoais usadas somente em validação local; nenhuma foi adicionada ao repositório ou ao commit.
+- Relatório: `docs/relatorios/ETAPA-11.md`.
+- ADR: `docs/decisoes/ADR-010-interface-local-angular.md`.
+
+## Próxima ação
+
+Etapa 12 — documentação final, roteiro de demonstração offline e defesa do projeto.

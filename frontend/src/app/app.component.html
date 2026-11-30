@@ -1,0 +1,106 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">C<span>·</span>O</span><span class="brand-name">CoPiloto<span>OCR</span></span></div>
+    <span class="topbar-tag"><span class="status-dot"></span> Prova de conceito local</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> LEITURA ASSISTIDA DE DOCUMENTOS</div>
+      <h1>Da imagem aos dados.<br><em>Você faz a conferência.</em></h1>
+      <p>Envie uma imagem fictícia para reconhecer textos e organizar campos. Confira e corrija cada informação antes de usar o resultado.</p>
+      <div class="hero-note"><mat-icon>shield</mat-icon><span>Processamento no seu computador · Sem autenticação de documentos · Use apenas imagens sintéticas nesta fase</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="upload-column">
+        <mat-card class="panel upload-panel">
+          <div class="section-heading"><div class="step">01</div><div><h2>Escolha a imagem</h2><p>JPEG ou PNG, até 10 MB</p></div></div>
+          <input #fileInput class="file-input" type="file" accept="image/jpeg,image/png" [disabled]="loading" (change)="onFileSelected($event)" aria-label="Escolher imagem">
+          <div class="dropzone" [class.has-file]="!!selectedFile" (click)="fileInput.click()" (keydown.enter)="fileInput.click()" [attr.tabindex]="loading ? -1 : 0" [attr.aria-disabled]="loading" role="button" aria-label="Escolher imagem para OCR">
+            <ng-container *ngIf="previewUrl; else emptyPreview">
+              <img [src]="previewUrl" alt="Prévia da imagem escolhida" class="preview-image">
+              <div class="preview-overlay"><mat-icon>photo_camera</mat-icon> Trocar imagem</div>
+            </ng-container>
+            <ng-template #emptyPreview>
+              <div class="empty-preview"><div class="upload-icon"><mat-icon>add_photo_alternate</mat-icon></div><strong>Selecione uma foto</strong><span>Toque ou clique para escolher um arquivo</span></div>
+            </ng-template>
+          </div>
+          <div *ngIf="selectedFile" class="file-meta"><mat-icon>image</mat-icon><span class="file-name">{{ selectedFile.name }}</span><span>{{ (selectedFile.size / 1024 / 1024) | number:'1.1-1' }} MB</span></div>
+
+          <mat-form-field appearance="outline" class="side-select">
+            <mat-label>Lado do documento</mat-label>
+            <mat-select [(ngModel)]="side" [disabled]="loading">
+              <mat-option value="front">Frente</mat-option>
+              <mat-option value="back">Verso</mat-option>
+              <mat-option value="unknown">Não informado</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <div *ngIf="error" class="error-banner" role="alert"><mat-icon>error_outline</mat-icon><span>{{ error }}</span></div>
+          <div class="upload-actions">
+            <button mat-flat-button class="primary-button" [disabled]="!canSubmit" (click)="extract()"><mat-icon>document_scanner</mat-icon> Analisar imagem</button>
+            <button *ngIf="loading" mat-button (click)="cancel()">Cancelar espera</button>
+          </div>
+          <div *ngIf="loading" class="processing" role="status"><mat-spinner diameter="22"></mat-spinner><div><strong>Reconhecendo o texto…</strong><span>A primeira análise pode levar cerca de um minuto em CPU.</span></div></div>
+        </mat-card>
+
+        <div class="privacy-note"><mat-icon>info_outline</mat-icon><p>A prévia fica neste navegador. O resultado não é salvo automaticamente no servidor. O arquivo multipart pode usar armazenamento temporário durante o envio.</p></div>
+      </section>
+
+      <section class="results-column">
+        <mat-card class="panel choice-panel" *ngIf="showChoice; else reviewOrWaiting">
+          <div class="choice-icon"><mat-icon>image_not_supported</mat-icon></div>
+          <h2>{{ fileRejected ? 'Arquivo recusado' : extractionFailed || !hasOcrFields ? 'Não foi possível ler os dados' : incompleteReading ? 'Leitura incompleta' : 'Leitura incerta' }}</h2>
+          <p *ngIf="fileRejected && fileErrorCode === 'mime_signature_mismatch'">A prévia abriu, mas o conteúdo não corresponde ao formato declarado. Exporte a foto novamente como JPEG ou PNG; renomear o arquivo não muda seu formato.</p>
+          <p *ngIf="fileRejected && fileErrorCode !== 'mime_signature_mismatch'">O arquivo não passou na validação. Escolha outra imagem JPEG ou PNG compatível, ou preencha os dados manualmente.</p>
+          <p *ngIf="extractionFailed">A análise não terminou. Você pode escolher outra foto ou digitar os dados do documento.</p>
+          <p *ngIf="!fileRejected && !extractionFailed && !hasOcrFields">Nenhum campo foi reconhecido com segurança. Escolha outra foto ou preencha os dados manualmente.</p>
+          <p *ngIf="!fileRejected && !extractionFailed && incompleteReading && hasOcrFields">Um ou mais campos não foram encontrados. Você pode enviar outra foto ou completar os dados manualmente.</p>
+          <p *ngIf="!fileRejected && !extractionFailed && !incompleteReading && uncertainReading">Um ou mais campos têm leitura incerta. Você pode reenviar a foto ou conferir e preencher os dados manualmente.</p>
+          <div class="choice-actions">
+            <button mat-flat-button class="primary-button" (click)="fileInput.click()"><mat-icon>refresh</mat-icon> Reenviar foto</button>
+            <button mat-stroked-button (click)="startManualEntry()"><mat-icon>edit_note</mat-icon> Preencher manualmente</button>
+          </div>
+          <p class="choice-note">Dados digitados manualmente serão identificados no JSON. Nenhum campo é aprovado automaticamente.</p>
+        </mat-card>
+        <ng-template #reviewOrWaiting>
+        <mat-card class="panel result-panel" *ngIf="result || manualMode; else waitingResult">
+          <div class="section-heading"><div class="step">02</div><div><h2>{{ manualMode ? 'Preencha os dados' : 'Revise os campos' }}</h2><p>{{ manualMode ? 'Entrada manual · confira antes de confirmar' : 'Resultado do OCR · edite antes de confirmar' }}</p></div></div>
+
+          <div class="review-banner"><mat-icon>rate_review</mat-icon><div><strong>Revisão humana obrigatória</strong><span>{{ manualMode ? 'Confira no documento cada dado digitado. A entrada manual não é validada pelo OCR.' : 'O OCR pode errar mesmo com pontuação alta. Confira a foto e todos os dígitos.' }}</span></div></div>
+          <p class="manual-ocr-label" *ngIf="manualMode && result?.warnings?.length">Avisos da tentativa de OCR</p>
+          <div class="warning-list" *ngIf="result && result.warnings.length"><div *ngFor="let warning of result.warnings" class="warning-pill"><mat-icon>warning_amber</mat-icon>{{ warningText(warning) }}</div></div>
+
+          <div class="fields-grid">
+            <div *ngFor="let field of fields" class="field-item">
+              <mat-form-field appearance="outline">
+                <mat-label>{{ field.label }}</mat-label>
+                <input matInput [(ngModel)]="draft[field.key]" (ngModelChange)="markEdited()" [placeholder]="field.hint" autocomplete="off">
+              </mat-form-field>
+              <div class="field-evidence" *ngIf="result && (!manualMode || hasOcrFields)"><span>{{ evidenceCount(field.key) }} região(ões) de evidência</span><span class="raw-candidate" title="Texto bruto">{{ candidatesFor(field.key) }}</span></div>
+            </div>
+          </div>
+
+          <div class="filiation-heading"><h3>Filiação</h3><button mat-button (click)="addFiliation()"><mat-icon>add</mat-icon> Adicionar</button></div>
+          <div *ngFor="let parent of draft.filiacao; let i = index; trackBy: trackByIndex" class="filiation-row">
+            <mat-form-field appearance="outline"><mat-label>Filiação {{ i + 1 }}</mat-label><input matInput [(ngModel)]="draft.filiacao[i]" (ngModelChange)="markEdited()" autocomplete="off"></mat-form-field>
+            <button mat-icon-button aria-label="Remover filiação" (click)="removeFiliation(i)"><mat-icon>close</mat-icon></button>
+          </div>
+          <p class="filiation-evidence" *ngIf="result && (!manualMode || hasOcrFields)">{{ evidenceCount('filiacao') }} regiões de evidência para filiação · {{ candidatesFor('filiacao') }}</p>
+
+          <div class="review-footer">
+            <label class="review-check"><input type="checkbox" [(ngModel)]="reviewed" (ngModelChange)="confirmed = false"><span>{{ manualMode ? 'Conferi os dados digitados com o documento.' : 'Comparei os campos com a imagem e corrigi o que era necessário.' }}</span></label>
+            <p class="manual-required" *ngIf="manualMode && !hasDraftData">Preencha pelo menos um campo para confirmar.</p>
+            <button mat-flat-button class="primary-button" [disabled]="!canConfirm" (click)="confirmReview()"><mat-icon>task_alt</mat-icon> Confirmar revisão</button>
+            <div *ngIf="confirmed" class="confirmed" role="status"><mat-icon>check_circle</mat-icon><span>Revisão confirmada nesta sessão. Nenhum dado foi enviado para cadastro.</span><button mat-stroked-button (click)="downloadReviewedJson()">Baixar JSON revisado</button></div>
+          </div>
+          <div class="result-meta" *ngIf="result">{{ result.image.width }} × {{ result.image.height }} px <span>·</span> {{ (result.processing_ms / 1000) | number:'1.1-1' }} s <span>·</span> {{ result.image.transformations.join(', ') || 'Imagem original' }}</div>
+        </mat-card>
+        <ng-template #waitingResult><mat-card class="panel waiting-panel"><div class="waiting-symbol"><mat-icon>fact_check</mat-icon></div><span class="waiting-step">PRÓXIMO PASSO</span><h2>Os campos aparecerão aqui</h2><p>Após analisar a imagem, você poderá revisar nome, CPF, RG, data e filiação com o texto original como referência.</p><div class="waiting-lines"><span></span><span></span><span></span></div></mat-card></ng-template>
+        </ng-template>
+      </section>
+    </div>
+  </main>
+  <footer><span>CoPilotoOCR · Pesquisa e demonstração</span><span>Sem verificação de autenticidade ou identidade</span></footer>
+</div>

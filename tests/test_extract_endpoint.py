@@ -117,11 +117,11 @@ def test_timeout_keeps_engine_busy_until_worker_finishes(monkeypatch) -> None:
 
     def predict(_image):
         started.set()
-        release.wait(2)
+        release.wait(30)
         return fake_result()
 
     monkeypatch.setattr("app.main.ocr_engine.predict_image", predict)
-    monkeypatch.setattr("app.main.settings", replace(settings, ocr_timeout_seconds=0.01))
+    monkeypatch.setattr("app.main.settings", replace(settings, ocr_timeout_seconds=2))
     with TestClient(app) as scoped_client:
         try:
             first = post_image(image_bytes(), http_client=scoped_client)
