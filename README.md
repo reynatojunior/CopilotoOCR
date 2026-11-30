@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 06 fornece o gerador determinístico de documentos fictícios, ground truth e referências textuais, além do pré-processamento OpenCV rastreável. A base FastAPI e o motor PaddleOCR local permanecem disponíveis. A extração de campos e o JSON final ainda serão implementados nas etapas seguintes.
+A Etapa 07 acrescenta um parser determinístico de rótulos e geometria ao gerador de documentos fictícios, pré-processamento OpenCV e motor PaddleOCR local. Validação de CPF/datas e contrato JSON final pertencem às etapas seguintes.
 
 ## Execução local
 
@@ -71,6 +71,15 @@ Gere variantes degradadas sintéticas e execute a comparação preliminar:
 ```
 
 As variantes ficam separadas do conjunto de ajuste/avaliação e são descritas por `manifest.json`. O resultado da comparação é gravado em `results/preprocess-smoke/`, ignorado pelo Git.
+
+## Parser de campos na Etapa 07
+
+O parser associa texto e caixas do OCR a NOME, CPF, RG, DATA DE NASCIMENTO e filiações. Ele preserva a transcrição bruta, evidencia as regiões utilizadas e marca candidatos conflitantes como ambíguos. Execute o smoke com a fixture sintética e os pesos locais já preparados:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.smoke_parser `
+  --image tests\fixtures\synthetic\ajuste\doc-001.png
+```
 
 ## Upload na Etapa 04
 

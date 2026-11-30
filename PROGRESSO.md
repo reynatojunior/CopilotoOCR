@@ -73,4 +73,15 @@
 
 ## Próxima ação
 
-A Etapa 07 — parser por rótulos e geometria — é a próxima etapa sequencial.
+## Etapa 07 — Parser por rótulos e geometria
+
+- Status: concluída tecnicamente; gate final autorizado.
+- Entrega: associação determinística de NOME, CPF, RG, DATA DE NASCIMENTO e filiações às regiões OCR, com candidatos, evidências e ambiguidades.
+- Smoke real: 17 detecções na fixture `doc-001`; seis valores associados, incluindo duas filiações, em 25.404,54 ms de inferência.
+- Resultados: 36 testes aprovados; Ruff, `pip check` e compilação aprovados.
+- Limitação: acentos substituídos por `�` no OCR são preservados; a validação dos valores pertence à Etapa 08.
+- Relatório: `docs/relatorios/ETAPA-07.md`.
+
+## Próxima ação
+
+A Etapa 08 — normalização, validação e schema Pydantic — é a próxima etapa sequencial.
