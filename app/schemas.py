@@ -16,3 +16,13 @@ class HealthResponse(BaseModel):
     service: str
     schema_version: Literal["1.0"]
     ocr_engine: OCREngineStatus
+
+
+class ImageValidationSummary(BaseModel):
+    format: Literal["JPEG", "PNG"]
+    mime_type: Literal["image/jpeg", "image/png"]
+    width: int
+    height: int
+    pixels: int
+    exif_orientation: int | None
+    exif_transposed: bool

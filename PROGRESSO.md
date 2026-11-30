@@ -38,4 +38,15 @@
 
 ## Próxima ação
 
-A Etapa 04 — upload e validação de imagem — aguarda nova autorização explícita após a publicação desta etapa.
+## Etapa 04 — Upload e validação de imagem
+
+- Status: concluída tecnicamente e pronta para publicação.
+- Entrega: multipart, validação de JPEG/PNG, MIME contra assinatura, corrupção, limites de bytes/pixels, EXIF e `side`.
+- Privacidade: upload mantido em memória e fechado após leitura; nenhuma imagem persistida.
+- Resultados: 20 testes aprovados; Ruff, `pip check`, compilação e smoke HTTP aprovados.
+- Advertência: `TestClient`/Starlette/httpx emite warning de depreciação sem falha funcional.
+- Relatório: `docs/relatorios/ETAPA-04.md`.
+
+## Próxima ação
+
+A Etapa 05 — motor PaddleOCR local — aguarda nova autorização explícita após a publicação desta etapa.

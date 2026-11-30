@@ -1,11 +1,13 @@
 """Aplicação FastAPI mínima do CoPilotoOCR."""
 
 import importlib.util
+from typing import Literal
 
-from fastapi import FastAPI
+from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 
 from app.config import settings
-from app.schemas import HealthResponse, OCREngineStatus
+from app.image_processing import ImageValidationError, validate_image_bytes
+from app.schemas import HealthResponse, ImageValidationSummary, OCREngineStatus
 
 
 def detect_ocr_engine() -> OCREngineStatus:
@@ -48,4 +50,50 @@ def health() -> HealthResponse:
         service=settings.service_name,
         schema_version="1.0",
         ocr_engine=detect_ocr_engine(),
+    )
+
+
+@app.post("/v1/documents/extract", tags=["documents"])
+async def extract_document(
+    image: UploadFile = File(...),
+    side: Literal["front", "back", "unknown"] = Query("unknown"),
+) -> None:
+    """Valida o upload; a inferência OCR será conectada em etapas posteriores."""
+
+    try:
+        data = await image.read(settings.max_image_bytes + 1)
+        validated = validate_image_bytes(
+            data,
+            image.content_type,
+            max_image_bytes=settings.max_image_bytes,
+            max_image_pixels=settings.max_image_pixels,
+        )
+    except ImageValidationError as exc:
+        raise HTTPException(
+            status_code=exc.status_code,
+            detail={"code": exc.code, "message": exc.public_message},
+        ) from exc
+    finally:
+        await image.close()
+
+    summary = ImageValidationSummary(
+        format=validated.format,
+        mime_type=validated.mime_type,
+        width=validated.width,
+        height=validated.height,
+        pixels=validated.pixels,
+        exif_orientation=validated.exif_orientation,
+        exif_transposed=validated.exif_transposed,
+    )
+    engine = detect_ocr_engine()
+    raise HTTPException(
+        status_code=503,
+        detail={
+            "code": "ocr_engine_unavailable" if not engine.available else "ocr_not_implemented",
+            "message": (
+                "upload validado, mas a inferência OCR ainda não está disponível nesta etapa"
+            ),
+            "side": side,
+            "image": summary.model_dump(),
+        },
     )

@@ -42,3 +42,9 @@ Gere novamente o conjunto limpo, com seed fixa e splits separados:
 O conjunto versionado contém 12 documentos fictícios (`8 ajuste` e `4 avaliacao`), cada um com PNG, ground truth JSON e transcrição de referência. Todos exibem `SEM VALIDADE` e não reproduzem documento oficial.
 
 O serviço deve permanecer limitado a `localhost` durante o desenvolvimento. Fixtures, uploads, pesos e resultados locais não devem ser versionados.
+
+## Upload na Etapa 04
+
+`POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes de qualquer OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG, pixels e orientação EXIF. O arquivo permanece em memória e é fechado ao fim da requisição.
+
+Enquanto o motor OCR não estiver disponível, um upload válido retorna `503` controlado com o resumo técnico da imagem; arquivos inválidos retornam `400`, `415` ou `413` conforme a causa.
