@@ -22,4 +22,4 @@ O adaptador normaliza `rec_texts`, `rec_scores` e `dt_polys` reais para um contr
 
 - Existe uma dependência de pesos locais fora do Git e uma etapa explícita de preparação offline.
 - O cache é redirecionado para dentro do projeto por causa da política de permissões do Windows gerenciado e permanece ignorado.
-- A saída real mostrou caracteres de substituição em parte dos acentos (`�`); isso é uma limitação observada, não uma correção automática nem uma métrica de qualidade.
+- Correção apurada na Etapa 08: o `�` observado na saída do console veio da codificação do terminal. Serialização ASCII com escapes Unicode confirmou os acentos corretos nos valores do smoke real. Isso não substitui a avaliação de qualidade em outras imagens.

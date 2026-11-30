@@ -39,7 +39,7 @@ Resultado real final:
 - cada detecção retornou texto, score e polígono em coordenadas da imagem;
 - scores observados no smoke: aproximadamente 0,990 a 1,000;
 - CPF, RG, data e rótulos foram detectados;
-- parte dos acentos foi retornada como `�`, limitação observada no reconhecimento, sem autocorreção.
+- correção apurada na Etapa 08: os acentos estavam corretos nos dados; o console renderizou `�`. A serialização ASCII com escapes Unicode confirmou os caracteres originais.
 
 O pipeline também demonstrou cache: em execuções posteriores os modelos foram reutilizados de `.paddlex/official_models`, sem novo download. Esse diretório não é versionado.
 
@@ -97,7 +97,7 @@ O pipeline também demonstrou cache: em execuções posteriores os modelos foram
 1. Por que `PP-OCRv5` foi escolhido após testar `PP-OCRv6`?
 2. Por que trocar 3.3.1 por 3.2.2 é uma decisão baseada em evidência e não em preferência?
 3. O que representa cada caixa e score retornado pelo motor?
-4. Por que `�` em acentos não deve ser autocorrigido pelo parser?
+4. Como distinguir erro de reconhecimento de uma falha de codificação do terminal?
 5. Por que o score médio alto não prova exact match nem autenticidade?
 
 ## Próxima etapa proposta

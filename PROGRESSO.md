@@ -56,7 +56,7 @@
 - Modelos: `PP-OCRv5_server_det` e `latin_PP-OCRv5_mobile_rec`, idioma `pt`.
 - Smoke real: 17 detecções com texto, caixas e scores; carregamento de 10.007,22 ms e inferência de 22.318,73 ms.
 - Resultados: 23 testes aprovados; Ruff, `pip check`, compilação e preparação de pesos aprovados.
-- Limitação: caracteres acentuados apresentaram substituições em parte do texto; GPU não foi presumida.
+- Nota corrigida na Etapa 08: o `�` visto no console era codificação da saída; a serialização Unicode preservou os acentos. GPU não foi presumida.
 - Relatório: `docs/relatorios/ETAPA-05.md`.
 
 ## Próxima ação
@@ -79,9 +79,20 @@
 - Entrega: associação determinística de NOME, CPF, RG, DATA DE NASCIMENTO e filiações às regiões OCR, com candidatos, evidências e ambiguidades.
 - Smoke real: 17 detecções na fixture `doc-001`; seis valores associados, incluindo duas filiações, em 25.404,54 ms de inferência.
 - Resultados: 36 testes aprovados; Ruff, `pip check` e compilação aprovados.
-- Limitação: acentos substituídos por `�` no OCR são preservados; a validação dos valores pertence à Etapa 08.
+- Nota corrigida na Etapa 08: os acentos do smoke real foram preservados no Unicode; a renderização do console os mostrou como `�`.
 - Relatório: `docs/relatorios/ETAPA-07.md`.
 
 ## Próxima ação
 
-A Etapa 08 — normalização, validação e schema Pydantic — é a próxima etapa sequencial.
+## Etapa 08 — Normalização, validação e schema Pydantic
+
+- Status: concluída tecnicamente; gate final autorizado.
+- Entrega: CPF com dígitos verificadores, datas reais e não futuras, campos nulos para candidatos inválidos/ambíguos, evidências e avisos no JSON Pydantic.
+- Smoke real: 17 detecções, quatro campos simples e duas filiações no layout sintético; JSON `1.0`, zero avisos e revisão humana obrigatória.
+- Resultados: 54 testes aprovados; Ruff, `pip check` e compilação aprovados.
+- Correção de evidência: os acentos do OCR estavam íntegros em Unicode; o `�` observado anteriormente era da renderização do console.
+- Relatório: `docs/relatorios/ETAPA-08.md`.
+
+## Próxima ação
+
+A Etapa 09 — integração do endpoint completo — é a próxima etapa sequencial.

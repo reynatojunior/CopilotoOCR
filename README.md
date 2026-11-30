@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 07 acrescenta um parser determinístico de rótulos e geometria ao gerador de documentos fictícios, pré-processamento OpenCV e motor PaddleOCR local. Validação de CPF/datas e contrato JSON final pertencem às etapas seguintes.
+A Etapa 08 acrescenta validação de CPF/datas e contrato JSON Pydantic ao parser determinístico, pré-processamento OpenCV e motor PaddleOCR local. A integração do pipeline ao endpoint HTTP pertence à Etapa 09.
 
 ## Execução local
 
@@ -80,6 +80,17 @@ O parser associa texto e caixas do OCR a NOME, CPF, RG, DATA DE NASCIMENTO e fil
 & .\.venv\Scripts\python.exe -m scripts.smoke_parser `
   --image tests\fixtures\synthetic\ajuste\doc-001.png
 ```
+
+## Validação e contrato JSON na Etapa 08
+
+O contrato separa campos validados de candidatos brutos, inclui evidências (texto, score, caixa e lado), avisos e metadados da imagem. A revisão humana é sempre obrigatória. Execute o smoke local sobre uma fixture sintética:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.smoke_contract `
+  --image tests\fixtures\synthetic\ajuste\doc-001.png
+```
+
+O JSON do script usa escapes Unicode para preservar acentos mesmo em consoles Windows com codificação incompatível.
 
 ## Upload na Etapa 04
 

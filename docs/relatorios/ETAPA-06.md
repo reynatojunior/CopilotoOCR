@@ -59,7 +59,7 @@ O comando usou o cache local de modelos e salvou a variante em `results/preproce
 | score médio | 0,997985 | 0,997613 |
 | inferência | 23.322,35 ms | 21.702,77 ms |
 
-As 17 transcrições foram iguais nesta execução. Parte dos acentos foi retornada como `�` tanto no original quanto no pré-processado, repetindo a limitação observada na Etapa 05. A diferença de latência é uma amostra única e não é uma conclusão de desempenho.
+As 17 transcrições foram iguais nesta execução. Correção apurada na Etapa 08: o `�` visto no console decorreu de codificação da saída; escapes Unicode confirmaram os acentos nos dados. A diferença de latência é uma amostra única e não é uma conclusão de desempenho.
 
 ## Testes e verificações reais
 

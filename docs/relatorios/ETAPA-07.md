@@ -28,7 +28,7 @@ Comando:
   --image tests\fixtures\synthetic\ajuste\doc-001.png
 ```
 
-PaddleOCR local retornou 17 detecções em 25.404,54 ms. O parser associou NOME, CPF `900.000.001-75`, RG `FIC-000001`, data `1990-05-15` e duas filiações; cada campo teve duas detecções de evidência (rótulo e valor), sem rótulos não resolvidos. O nome e as filiações conservaram `�` em alguns acentos, exatamente como retornados pelo OCR. Não foram autocorrigidos. Isso ainda não é exact match do ground truth nem mede a taxa de acerto do dataset.
+PaddleOCR local retornou 17 detecções em 25.404,54 ms. O parser associou NOME, CPF `900.000.001-75`, RG `FIC-000001`, data `1990-05-15` e duas filiações; cada campo teve duas detecções de evidência (rótulo e valor), sem rótulos não resolvidos. Correção apurada na Etapa 08: os acentos estavam íntegros nos dados e apenas o console os exibiu como `�`. Isso ainda não mede a taxa de acerto do dataset.
 
 ## Testes e verificações
 
@@ -50,7 +50,7 @@ As regras cobrem somente o layout fictício inicial e podem falhar em linhas tor
 - [x] Campos ausentes permanecem sem valor.
 - [x] Duplicatas conflitantes ficam ambíguas, com candidatos preservados.
 - [x] Filiações múltiplas, numeradas e não numeradas, preservadas.
-- [x] Rótulos com acentos ou substituições observadas no OCR real reconhecidos.
+- [x] Rótulos com acentos reais e substituições simuladas em teste reconhecidos.
 - [x] Ordem da lista OCR não determina a associação; coordenadas são usadas.
 - [x] Zeros à esquerda e texto original preservados.
 - [x] Smoke com OCR real em fixture limpa executado.
@@ -62,7 +62,7 @@ As regras cobrem somente o layout fictício inicial e podem falhar em linhas tor
 1. Qual é a diferença entre reconhecer texto e associá-lo a um campo?
 2. Por que não basta procurar CPF com regex no texto inteiro?
 3. Como o parser trata dois candidatos conflitantes?
-4. Por que manter o caractere `�` no valor bruto?
+4. Como distinguir um `�` real no OCR de uma falha de codificação do console?
 5. Por que um score de OCR alto não valida o CPF nem a identidade?
 
 ## Próxima etapa proposta
