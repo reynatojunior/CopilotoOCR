@@ -11,6 +11,8 @@ htmlcov/
 # Modelos e caches de inferência
 .paddlex/
 .paddleocr/
+.paddle/
+.cache/
 models/
 weights/
 

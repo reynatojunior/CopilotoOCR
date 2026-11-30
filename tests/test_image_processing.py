@@ -115,7 +115,7 @@ def test_endpoint_validates_upload_then_reports_engine_unavailable() -> None:
 
     assert response.status_code == 503
     detail = response.json()["detail"]
-    assert detail["code"] == "ocr_engine_unavailable"
+    assert detail["code"] == "ocr_not_implemented"
     assert detail["side"] == "front"
     assert detail["image"]["format"] == "PNG"
     assert detail["image"]["width"] == 32

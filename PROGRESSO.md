@@ -49,4 +49,16 @@
 
 ## Próxima ação
 
-A Etapa 05 — motor PaddleOCR local — aguarda nova autorização explícita após a publicação desta etapa.
+## Etapa 05 — Motor PaddleOCR local
+
+- Status: concluída tecnicamente e pronta para publicação.
+- Runtime: PaddlePaddle 3.2.2 CPU, PaddleOCR 3.7.0, PaddleX 3.7.2, Python 3.13.0.
+- Modelos: `PP-OCRv5_server_det` e `latin_PP-OCRv5_mobile_rec`, idioma `pt`.
+- Smoke real: 17 detecções com texto, caixas e scores; carregamento de 10.007,22 ms e inferência de 22.318,73 ms.
+- Resultados: 23 testes aprovados; Ruff, `pip check`, compilação e preparação de pesos aprovados.
+- Limitação: caracteres acentuados apresentaram substituições em parte do texto; GPU não foi presumida.
+- Relatório: `docs/relatorios/ETAPA-05.md`.
+
+## Próxima ação
+
+A Etapa 06 — pré-processamento OpenCV e comparação de variantes — aguarda nova autorização explícita após a publicação desta etapa.

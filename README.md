@@ -43,6 +43,18 @@ O conjunto versionado contém 12 documentos fictícios (`8 ajuste` e `4 avaliaca
 
 O serviço deve permanecer limitado a `localhost` durante o desenvolvimento. Fixtures, uploads, pesos e resultados locais não devem ser versionados.
 
+## PaddleOCR local
+
+Na Etapa 05, o runtime validado é PaddlePaddle 3.2.2 CPU com PaddleOCR 3.7.0/PaddleX 3.7.2, modelo PP-OCRv5 e reconhecimento `pt`. Prepare os pesos oficiais uma vez e depois execute o smoke local:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.download_ocr_models
+& .\.venv\Scripts\python.exe -m scripts.smoke_ocr `
+  --image tests\fixtures\synthetic\ajuste\doc-001.png
+```
+
+Os pesos ficam em `.paddlex/official_models` e são ignorados pelo Git. A inferência normal do adaptador exige esses pesos locais e não baixa modelos automaticamente.
+
 ## Upload na Etapa 04
 
 `POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes de qualquer OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG, pixels e orientação EXIF. O arquivo permanece em memória e é fechado ao fim da requisição.
