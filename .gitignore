@@ -1,0 +1,36 @@
+# Ambiente e caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Modelos e caches de inferência
+.paddlex/
+.paddleocr/
+models/
+weights/
+
+# Uploads, temporários e resultados potencialmente sensíveis
+uploads/
+tmp/
+logs/
+results/
+*.log
+*.jsonl
+
+# Configuração local e segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDE e sistema operacional
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini

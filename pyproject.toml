@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "copilotoocr"
+version = "0.1.0"
+description = "Prova de conceito local de OCR para documentos sintéticos"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.165.0",
+    "httpx==0.29.0",
+    "uvicorn[standard]==0.55.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
