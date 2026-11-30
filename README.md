@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 03 fornece o gerador determinístico de documentos fictícios, ground truth e referências textuais. A base FastAPI da Etapa 02 permanece disponível. O motor PaddleOCR ainda não é carregado e nenhum peso foi baixado; a ausência do motor aparece de forma explícita em `/health` sem impedir a inicialização do serviço.
+A Etapa 06 fornece o gerador determinístico de documentos fictícios, ground truth e referências textuais, além do pré-processamento OpenCV rastreável. A base FastAPI e o motor PaddleOCR local permanecem disponíveis. A extração de campos e o JSON final ainda serão implementados nas etapas seguintes.
 
 ## Execução local
 
@@ -55,8 +55,25 @@ Na Etapa 05, o runtime validado é PaddlePaddle 3.2.2 CPU com PaddleOCR 3.7.0/Pa
 
 Os pesos ficam em `.paddlex/official_models` e são ignorados pelo Git. A inferência normal do adaptador exige esses pesos locais e não baixa modelos automaticamente.
 
+## Pré-processamento OpenCV
+
+O pipeline mantém a imagem original em memória e oferece transformações explícitas: correção de orientação EXIF, redimensionamento proporcional, CLAHE no canal de luminosidade LAB e correção de perspectiva por quatro pontos. Não há binarização automática. Cada saída retorna metadados com dimensões, flags e lista de transformações.
+
+Gere variantes degradadas sintéticas e execute a comparação preliminar:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.generate_degraded_variants `
+  --source tests\fixtures\synthetic\ajuste\doc-001.png `
+  --output tests\fixtures\synthetic\variantes
+
+& .\.venv\Scripts\python.exe -m scripts.evaluate_preprocessing `
+  --image tests\fixtures\synthetic\ajuste\doc-001.png
+```
+
+As variantes ficam separadas do conjunto de ajuste/avaliação e são descritas por `manifest.json`. O resultado da comparação é gravado em `results/preprocess-smoke/`, ignorado pelo Git.
+
 ## Upload na Etapa 04
 
 `POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes de qualquer OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG, pixels e orientação EXIF. O arquivo permanece em memória e é fechado ao fim da requisição.
 
-Enquanto o motor OCR não estiver disponível, um upload válido retorna `503` controlado com o resumo técnico da imagem; arquivos inválidos retornam `400`, `415` ou `413` conforme a causa.
+Até a integração do OCR ao endpoint na Etapa 09, um upload válido retorna `503` controlado com o resumo técnico da imagem; arquivos inválidos retornam `400`, `415` ou `413` conforme a causa.

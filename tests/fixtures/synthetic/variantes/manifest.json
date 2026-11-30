@@ -1,0 +1,30 @@
+{
+  "source": "tests/fixtures/synthetic/ajuste/doc-001.png",
+  "variants": [
+    {
+      "condition": "rotation",
+      "name": "rotacao_90",
+      "path": "doc-001-rotacao-90.png"
+    },
+    {
+      "condition": "shadow",
+      "name": "sombra",
+      "path": "doc-001-sombra.png"
+    },
+    {
+      "condition": "blur",
+      "name": "desfoque",
+      "path": "doc-001-desfoque.png"
+    },
+    {
+      "condition": "perspective",
+      "name": "perspectiva",
+      "path": "doc-001-perspectiva.png"
+    },
+    {
+      "condition": "jpeg_quality_35",
+      "name": "compressao",
+      "path": "doc-001-compressao.jpg"
+    }
+  ]
+}

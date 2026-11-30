@@ -61,4 +61,16 @@
 
 ## Próxima ação
 
-A Etapa 06 — pré-processamento OpenCV e comparação de variantes — aguarda nova autorização explícita após a publicação desta etapa.
+## Etapa 06 — Pré-processamento OpenCV
+
+- Status: concluída tecnicamente; gate final autorizado.
+- Entrega: orientação EXIF, resize proporcional, CLAHE no canal L, perspectiva por quatro pontos e metadados de transformações.
+- Variantes: rotação, sombra, desfoque, perspectiva e compressão JPEG, derivadas de fixture sintética do conjunto de ajuste.
+- Comparação real: 17 detecções em original e CLAHE, transcrições iguais nessa amostra; scores médios 0,997985 e 0,997613.
+- Resultados: 29 testes aprovados; Ruff, `pip check` e compilação aprovados.
+- Limitação: comparação preliminar de uma imagem limpa; não demonstra ganho de qualidade geral.
+- Relatório: `docs/relatorios/ETAPA-06.md`.
+
+## Próxima ação
+
+A Etapa 07 — parser por rótulos e geometria — é a próxima etapa sequencial.
