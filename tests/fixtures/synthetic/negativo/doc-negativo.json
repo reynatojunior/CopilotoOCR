@@ -1,0 +1,13 @@
+{
+  "document_id": "doc-negativo",
+  "split": "controle",
+  "variant": "negative",
+  "fields": {
+    "nome": null,
+    "cpf": null,
+    "rg": null,
+    "data_nascimento": null,
+    "filiacao": [],
+    "numero_registro_cnh": null
+  }
+}

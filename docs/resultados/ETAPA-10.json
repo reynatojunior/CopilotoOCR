@@ -1,0 +1,851 @@
+{
+  "groups": [
+    {
+      "split": "ajuste",
+      "condition": "blur",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.2105,
+      "wer": 0.3077,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        },
+        "filiacao_1": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 0,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17567.15,
+      "total_ms_p95": 17567.15,
+      "inference_ms_median": 17447.19,
+      "inference_ms_p95": 17447.19
+    },
+    {
+      "split": "ajuste",
+      "condition": "blur",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.1158,
+      "wer": 0.1538,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 0,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 18807.74,
+      "total_ms_p95": 18807.74,
+      "inference_ms_median": 18736.17,
+      "inference_ms_p95": 18736.17
+    },
+    {
+      "split": "ajuste",
+      "condition": "clean",
+      "mode": "clahe",
+      "runs": 8,
+      "successful": 8,
+      "failures": [],
+      "cer": 0.0026,
+      "wer": 0.0192,
+      "field_exact": {
+        "cpf": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 7,
+          "total": 8,
+          "exact_match": 0.875,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 7,
+      "valid_json": 8,
+      "requires_review": 8,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17341.25,
+      "total_ms_p95": 21868.46,
+      "inference_ms_median": 17269.95,
+      "inference_ms_p95": 21791.15
+    },
+    {
+      "split": "ajuste",
+      "condition": "clean",
+      "mode": "original",
+      "runs": 8,
+      "successful": 8,
+      "failures": [],
+      "cer": 0.0039,
+      "wer": 0.0288,
+      "field_exact": {
+        "cpf": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 6,
+          "total": 8,
+          "exact_match": 0.75,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 8,
+          "total": 8,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 6,
+      "valid_json": 8,
+      "requires_review": 8,
+      "invented_null_fields": 0,
+      "load_ms": 10060.16,
+      "total_ms_median": 17485.58,
+      "total_ms_p95": 30184.42,
+      "inference_ms_median": 17448.12,
+      "inference_ms_p95": 20143.08
+    },
+    {
+      "split": "ajuste",
+      "condition": "jpeg_quality_35",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17910.43,
+      "total_ms_p95": 17910.43,
+      "inference_ms_median": 17847.39,
+      "inference_ms_p95": 17847.39
+    },
+    {
+      "split": "ajuste",
+      "condition": "jpeg_quality_35",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 16902.41,
+      "total_ms_p95": 16902.41,
+      "inference_ms_median": 16873.91,
+      "inference_ms_p95": 16873.91
+    },
+    {
+      "split": "ajuste",
+      "condition": "perspective",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 16857.28,
+      "total_ms_p95": 16857.28,
+      "inference_ms_median": 16790.14,
+      "inference_ms_p95": 16790.14
+    },
+    {
+      "split": "ajuste",
+      "condition": "perspective",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 16124.82,
+      "total_ms_p95": 16124.82,
+      "inference_ms_median": 16051.49,
+      "inference_ms_p95": 16051.49
+    },
+    {
+      "split": "ajuste",
+      "condition": "rotation",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.6947,
+      "wer": 0.6923,
+      "field_exact": {
+        "cpf": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        }
+      },
+      "all_fields_correct": 0,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17294.15,
+      "total_ms_p95": 17294.15,
+      "inference_ms_median": 17196.14,
+      "inference_ms_p95": 17196.14
+    },
+    {
+      "split": "ajuste",
+      "condition": "rotation",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.6947,
+      "wer": 0.6923,
+      "field_exact": {
+        "cpf": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 0,
+          "total": 1,
+          "exact_match": 0.0,
+          "missing": 1
+        }
+      },
+      "all_fields_correct": 0,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 21524.56,
+      "total_ms_p95": 21524.56,
+      "inference_ms_median": 21482.37,
+      "inference_ms_p95": 21482.37
+    },
+    {
+      "split": "ajuste",
+      "condition": "shadow",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 18339.65,
+      "total_ms_p95": 18339.65,
+      "inference_ms_median": 18229.94,
+      "inference_ms_p95": 18229.94
+    },
+    {
+      "split": "ajuste",
+      "condition": "shadow",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": 0.0,
+      "wer": 0.0,
+      "field_exact": {
+        "cpf": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 1,
+          "total": 1,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 18770.97,
+      "total_ms_p95": 18770.97,
+      "inference_ms_median": 18724.98,
+      "inference_ms_p95": 18724.98
+    },
+    {
+      "split": "avaliacao",
+      "condition": "clean",
+      "mode": "clahe",
+      "runs": 4,
+      "successful": 4,
+      "failures": [],
+      "cer": 0.0026,
+      "wer": 0.0385,
+      "field_exact": {
+        "cpf": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 3,
+          "total": 4,
+          "exact_match": 0.75,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 3,
+      "valid_json": 4,
+      "requires_review": 4,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17871.44,
+      "total_ms_p95": 18776.86,
+      "inference_ms_median": 17786.04,
+      "inference_ms_p95": 18698.73
+    },
+    {
+      "split": "avaliacao",
+      "condition": "clean",
+      "mode": "original",
+      "runs": 4,
+      "successful": 4,
+      "failures": [],
+      "cer": 0.0026,
+      "wer": 0.0385,
+      "field_exact": {
+        "cpf": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "data_nascimento": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_1": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "filiacao_2": {
+          "correct": 3,
+          "total": 4,
+          "exact_match": 0.75,
+          "missing": 0
+        },
+        "nome": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        },
+        "rg": {
+          "correct": 4,
+          "total": 4,
+          "exact_match": 1.0,
+          "missing": 0
+        }
+      },
+      "all_fields_correct": 3,
+      "valid_json": 4,
+      "requires_review": 4,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 17877.39,
+      "total_ms_p95": 18256.59,
+      "inference_ms_median": 17854.79,
+      "inference_ms_p95": 18225.72
+    },
+    {
+      "split": "controle",
+      "condition": "negative",
+      "mode": "clahe",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": null,
+      "wer": null,
+      "field_exact": {},
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 0,
+      "total_ms_median": 5346.67,
+      "total_ms_p95": 5346.67,
+      "inference_ms_median": 5077.99,
+      "inference_ms_p95": 5077.99
+    },
+    {
+      "split": "controle",
+      "condition": "negative",
+      "mode": "original",
+      "runs": 1,
+      "successful": 1,
+      "failures": [],
+      "cer": null,
+      "wer": null,
+      "field_exact": {},
+      "all_fields_correct": 1,
+      "valid_json": 1,
+      "requires_review": 1,
+      "invented_null_fields": 0,
+      "load_ms": 11338.33,
+      "total_ms_median": 22426.27,
+      "total_ms_p95": 22426.27,
+      "inference_ms_median": 5580.99,
+      "inference_ms_p95": 5580.99
+    }
+  ],
+  "total_runs": 36,
+  "successful_runs": 36,
+  "protocol": "etapa-10-v1",
+  "model": "PP-OCRv5",
+  "device": "cpu",
+  "documents": 13,
+  "image_cases": 18,
+  "normalization": "NFC, uppercase, whitespace collapse; accents, punctuation, digits preserved",
+  "comparison": "same engine, original then CLAHE for each image; order not randomized"
+}

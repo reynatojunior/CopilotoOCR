@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 09 conecta o upload ao pré-processamento OpenCV, PaddleOCR local, parser e contrato JSON Pydantic. O endpoint retorna extração parcial para revisão humana, com avisos e evidências por campo.
+A Etapa 10 acrescenta medição reproduzível em fixtures sintéticas ao endpoint completo: CER/WER dos candidatos por campo, exact match do JSON, latência e falhas por condição. O endpoint continua retornando extração parcial para revisão humana.
 
 ## Execução local
 
@@ -91,6 +91,17 @@ O contrato separa campos validados de candidatos brutos, inclui evidências (tex
 ```
 
 O JSON do script usa escapes Unicode para preservar acentos mesmo em consoles Windows com codificação incompatível.
+
+## Experimento sintético na Etapa 10
+
+O conjunto tem 12 documentos limpos (8 de ajuste e 4 de avaliação), cinco variantes degradadas derivadas apenas do ajuste e um controle negativo. Execute a avaliação original/CLAHE depois de preparar os pesos locais:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.generate_negative_fixture
+& .\.venv\Scripts\python.exe -m scripts.evaluate_dataset
+```
+
+O checkpoint detalhado fica em `results/etapa-10/runs.jsonl` (ignorado pelo Git); a execução retoma medições concluídas. O resumo agregado está em [docs/resultados/ETAPA-10.json](docs/resultados/ETAPA-10.json) e a interpretação em [docs/relatorios/ETAPA-10.md](docs/relatorios/ETAPA-10.md). Os dois modos têm ordem fixa e cada degradação tem uma única imagem de origem, portanto as diferenças não provam ganho geral de qualidade.
 
 ## Endpoint completo na Etapa 09
 

@@ -107,4 +107,17 @@
 
 ## Próxima ação
 
-A Etapa 10 — experimento e métricas por condição — é a próxima etapa sequencial.
+## Etapa 10 — Experimento e métricas por condição
+
+- Status: concluída tecnicamente; gate final autorizado.
+- Amostra: 12 documentos limpos, cinco degradações de um documento do ajuste e um controle negativo; 36 inferências originais/CLAHE, todas concluídas.
+- Avaliação limpa: ambos os modos tiveram 23/24 campos corretos e 3/4 documentos inteiramente corretos; a segunda filiação foi a falha recorrente.
+- Degradações: rotação perdeu nome/CPF/RG; desfoque perdeu data e CLAHE piorou essa amostra; sombra, perspectiva e JPEG 35 foram 6/6 em uma única origem.
+- Controle negativo: zero campos inventados em ambos os modos; JSON válido e revisão obrigatória em 36/36 execuções.
+- Resultados: 65 testes aprovados; Ruff, `pip check` e compilação aprovados. Resumo em `docs/resultados/ETAPA-10.json`.
+- Limites: amostras pequenas, ordem fixa original/CLAHE e nenhuma foto real; não há evidência de ganho geral com CLAHE.
+- Relatório: `docs/relatorios/ETAPA-10.md`.
+
+## Próxima ação
+
+A Etapa 11 — interface Angular Material — é opcional no plano e requer decisão de implementá-la ou adiá-la.
