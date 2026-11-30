@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-010",
+  "fields": {
+    "cpf": "900.000.010-66",
+    "data_nascimento": "1988-07-23",
+    "filiacao": [
+      "MÁRCIA FICTÍCIA 10-A",
+      "LUÍS FICTÍCIO 10-B"
+    ],
+    "nome": "PESSOA FICTÍCIA JASPE 10",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000010"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-010.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA JASPE 10\nCPF: 900.000.010-66\nRG: FIC-000010\nDATA DE NASCIMENTO: 1988-07-23\nFILIAÇÃO 1: MÁRCIA FICTÍCIA 10-A\nFILIAÇÃO 2: LUÍS FICTÍCIO 10-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "avaliacao",
+  "variant": "clean"
+}

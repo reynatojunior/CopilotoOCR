@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-011",
+  "fields": {
+    "cpf": "900.000.011-47",
+    "data_nascimento": "1996-02-19",
+    "filiacao": [
+      "HELENA FICTÍCIA 11-A",
+      "ÉRICO FICTÍCIO 11-B"
+    ],
+    "nome": "PESSOA FICTÍCIA KIARA 11",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000011"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-011.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA KIARA 11\nCPF: 900.000.011-47\nRG: FIC-000011\nDATA DE NASCIMENTO: 1996-02-19\nFILIAÇÃO 1: HELENA FICTÍCIA 11-A\nFILIAÇÃO 2: ÉRICO FICTÍCIO 11-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "avaliacao",
+  "variant": "clean"
+}

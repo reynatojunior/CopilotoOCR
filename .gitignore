@@ -17,6 +17,7 @@ weights/
 # Uploads, temporários e resultados potencialmente sensíveis
 uploads/
 tmp/
+pytest-tmp/
 logs/
 results/
 *.log

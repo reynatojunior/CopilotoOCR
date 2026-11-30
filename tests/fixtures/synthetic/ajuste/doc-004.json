@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-004",
+  "fields": {
+    "cpf": "900.000.004-18",
+    "data_nascimento": "1983-12-01",
+    "filiacao": [
+      "MÔNICA FICTÍCIA 04-A",
+      "RICARDO FICTÍCIO 04-B"
+    ],
+    "nome": "PESSOA FICTÍCIA DUNA 04",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000004"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-004.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA DUNA 04\nCPF: 900.000.004-18\nRG: FIC-000004\nDATA DE NASCIMENTO: 1983-12-01\nFILIAÇÃO 1: MÔNICA FICTÍCIA 04-A\nFILIAÇÃO 2: RICARDO FICTÍCIO 04-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

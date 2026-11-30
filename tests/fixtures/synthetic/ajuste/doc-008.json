@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-008",
+  "fields": {
+    "cpf": "900.000.008-41",
+    "data_nascimento": "1985-09-29",
+    "filiacao": [
+      "CECÍLIA FICTÍCIA 08-A",
+      "EDUARDO FICTÍCIO 08-B"
+    ],
+    "nome": "PESSOA FICTÍCIA HERA 08",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000008"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-008.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA HERA 08\nCPF: 900.000.008-41\nRG: FIC-000008\nDATA DE NASCIMENTO: 1985-09-29\nFILIAÇÃO 1: CECÍLIA FICTÍCIA 08-A\nFILIAÇÃO 2: EDUARDO FICTÍCIO 08-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

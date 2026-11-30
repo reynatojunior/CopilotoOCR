@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-006",
+  "fields": {
+    "cpf": "900.000.006-80",
+    "data_nascimento": "1989-06-17",
+    "filiacao": [
+      "SÔNIA FICTÍCIA 06-A",
+      "MÁRCIO FICTÍCIO 06-B"
+    ],
+    "nome": "PESSOA FICTÍCIA FLORA 06",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000006"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-006.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA FLORA 06\nCPF: 900.000.006-80\nRG: FIC-000006\nDATA DE NASCIMENTO: 1989-06-17\nFILIAÇÃO 1: SÔNIA FICTÍCIA 06-A\nFILIAÇÃO 2: MÁRCIO FICTÍCIO 06-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

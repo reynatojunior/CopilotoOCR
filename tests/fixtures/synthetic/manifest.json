@@ -1,0 +1,124 @@
+{
+  "documents": [
+    {
+      "document_id": "doc-001",
+      "ground_truth": "ajuste/doc-001.json",
+      "ground_truth_sha256": "56f04702c06b143e9070be709e37a876cb3d275d636a9c72da60caa7b0fc8d91",
+      "image": "ajuste/doc-001.png",
+      "image_sha256": "d6fcfe796a29f24e6ca99ec668840393bc8176663e72f8976e0bd0ae186c15a9",
+      "reference": "ajuste/doc-001.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-002",
+      "ground_truth": "ajuste/doc-002.json",
+      "ground_truth_sha256": "8c12947fd58cfa1df44a00e9685406d86becbc5c7f0245e8c8e1bc0da3331d48",
+      "image": "ajuste/doc-002.png",
+      "image_sha256": "53fbc8aa413d1b9530bc4f21d7902e292248f33b96021d266167b858099d36d3",
+      "reference": "ajuste/doc-002.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-003",
+      "ground_truth": "ajuste/doc-003.json",
+      "ground_truth_sha256": "07cb862b9f9e8539d226e654efcc758b5f1327d0dce360600ec0abe1875f7ce6",
+      "image": "ajuste/doc-003.png",
+      "image_sha256": "dc1b3f73709a7262739454d74a6732954604b23ac951069c2be1f2c01dbfa3e3",
+      "reference": "ajuste/doc-003.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-004",
+      "ground_truth": "ajuste/doc-004.json",
+      "ground_truth_sha256": "156075fd35e364f4ba3c3d2bcb173d1b766172f1e510a8051972b031208e3183",
+      "image": "ajuste/doc-004.png",
+      "image_sha256": "b9f203180c95a11910a003385ebb18852d23f27fa08a1ae368d99c86dcc5c4d0",
+      "reference": "ajuste/doc-004.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-005",
+      "ground_truth": "ajuste/doc-005.json",
+      "ground_truth_sha256": "e3f0c1b0ef8a718e3d4789273cdb13953eaa017123a8d9ada82769059bbcf8f8",
+      "image": "ajuste/doc-005.png",
+      "image_sha256": "544a6265e2e095e40cce2d25da9cfb819f853c4a30d80694a28c1185e50d3d8f",
+      "reference": "ajuste/doc-005.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-006",
+      "ground_truth": "ajuste/doc-006.json",
+      "ground_truth_sha256": "9fda0a85c24bd11717f76c10250facee1bdb3aab88eee8b56733ca697dc3db5d",
+      "image": "ajuste/doc-006.png",
+      "image_sha256": "1b4c5c1c7681df0638ca1e89bc92285e2c55e18266a1d6da109d51374c543863",
+      "reference": "ajuste/doc-006.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-007",
+      "ground_truth": "ajuste/doc-007.json",
+      "ground_truth_sha256": "6eaa2b9e7bdbb229b5dd6ebb209ee63216527340e37ec1f810fcede24449ff88",
+      "image": "ajuste/doc-007.png",
+      "image_sha256": "95742a7346a42b5fffec6d743efc9a77c726739365c04414e25a47c580c15228",
+      "reference": "ajuste/doc-007.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-008",
+      "ground_truth": "ajuste/doc-008.json",
+      "ground_truth_sha256": "0dd893e29f9eee533958bdaf14c40ca9c031cdbd226f107150f3317d71ffac50",
+      "image": "ajuste/doc-008.png",
+      "image_sha256": "4f91a0598ebb1596f07e439829fdf355164e4d10b8d28e7daa4aceea7dee6c74",
+      "reference": "ajuste/doc-008.txt",
+      "split": "ajuste"
+    },
+    {
+      "document_id": "doc-009",
+      "ground_truth": "avaliacao/doc-009.json",
+      "ground_truth_sha256": "b3e02e15d4bff231ac9fef944c2423f427b8bdbb33e35d51505b3280db2eead6",
+      "image": "avaliacao/doc-009.png",
+      "image_sha256": "274ca937cbc49261ded77e9c7a57a53c4398d53c84890e50549948542cb65b52",
+      "reference": "avaliacao/doc-009.txt",
+      "split": "avaliacao"
+    },
+    {
+      "document_id": "doc-010",
+      "ground_truth": "avaliacao/doc-010.json",
+      "ground_truth_sha256": "64f436a7e5a960dffdea94446b7d35cc44495b6b2ac008399ac4c006e8c190f4",
+      "image": "avaliacao/doc-010.png",
+      "image_sha256": "a27d38bca1304cc4089a1ea142d47b4071b88e96422dddf67dcc83e734eff6e6",
+      "reference": "avaliacao/doc-010.txt",
+      "split": "avaliacao"
+    },
+    {
+      "document_id": "doc-011",
+      "ground_truth": "avaliacao/doc-011.json",
+      "ground_truth_sha256": "34bd33124f30312bb509bd51824f800f43a12767d85697b2c49c9b83768fc4ea",
+      "image": "avaliacao/doc-011.png",
+      "image_sha256": "41809ce4a1a0cbde3eafcd9de23bf9ec363cb6d27a9ac49a68145cb954304703",
+      "reference": "avaliacao/doc-011.txt",
+      "split": "avaliacao"
+    },
+    {
+      "document_id": "doc-012",
+      "ground_truth": "avaliacao/doc-012.json",
+      "ground_truth_sha256": "c5a1f419d7b5ba73164c2cbda5d21497e43311baff61e762cd83d08d15f62590",
+      "image": "avaliacao/doc-012.png",
+      "image_sha256": "901c4026f1673c398887d85f276ea0cadd57e12376765abb2e578030eb5dabf7",
+      "reference": "avaliacao/doc-012.txt",
+      "split": "avaliacao"
+    }
+  ],
+  "generator_version": "0.1.0",
+  "image_size": {
+    "height": 1000,
+    "width": 1600
+  },
+  "layout": "id-ficticio-v1",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "splits": {
+    "ajuste": 8,
+    "avaliacao": 4
+  }
+}

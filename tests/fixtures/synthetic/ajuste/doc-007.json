@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-007",
+  "fields": {
+    "cpf": "900.000.007-60",
+    "data_nascimento": "1998-11-04",
+    "filiacao": [
+      "CLÁUDIA FICTÍCIA 07-A",
+      "ANDRÉ FICTÍCIO 07-B"
+    ],
+    "nome": "PESSOA FICTÍCIA GAIA 07",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000007"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-007.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA GAIA 07\nCPF: 900.000.007-60\nRG: FIC-000007\nDATA DE NASCIMENTO: 1998-11-04\nFILIAÇÃO 1: CLÁUDIA FICTÍCIA 07-A\nFILIAÇÃO 2: ANDRÉ FICTÍCIO 07-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

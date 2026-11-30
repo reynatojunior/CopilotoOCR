@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-005",
+  "fields": {
+    "cpf": "900.000.005-07",
+    "data_nascimento": "1992-01-30",
+    "filiacao": [
+      "LÚCIA FICTÍCIA 05-A",
+      "ANTÔNIO FICTÍCIO 05-B"
+    ],
+    "nome": "PESSOA FICTÍCIA ESTELA 05",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000005"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-005.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA ESTELA 05\nCPF: 900.000.005-07\nRG: FIC-000005\nDATA DE NASCIMENTO: 1992-01-30\nFILIAÇÃO 1: LÚCIA FICTÍCIA 05-A\nFILIAÇÃO 2: ANTÔNIO FICTÍCIO 05-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

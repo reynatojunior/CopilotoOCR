@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-002",
+  "fields": {
+    "cpf": "900.000.002-56",
+    "data_nascimento": "1987-03-22",
+    "filiacao": [
+      "RENATA FICTÍCIA 02-A",
+      "PAULO FICTÍCIO 02-B"
+    ],
+    "nome": "PESSOA FICTÍCIA BRISA 02",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000002"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-002.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA BRISA 02\nCPF: 900.000.002-56\nRG: FIC-000002\nDATA DE NASCIMENTO: 1987-03-22\nFILIAÇÃO 1: RENATA FICTÍCIA 02-A\nFILIAÇÃO 2: PAULO FICTÍCIO 02-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "ajuste",
+  "variant": "clean"
+}

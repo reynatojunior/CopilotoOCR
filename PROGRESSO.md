@@ -27,6 +27,15 @@
 - Estado Git: `main` alinhada com `origin/main`.
 - Visibilidade: remoto criado pelo responsável; nenhuma credencial foi armazenada no projeto.
 
+## Etapa 03 — Documentos sintéticos e ground truth
+
+- Status: concluída tecnicamente e pronta para publicação.
+- Entrega: gerador determinístico Pillow, layout `id-ficticio-v1`, ground truth JSON, transcrições e manifesto com hashes.
+- Dataset: 12 documentos limpos; 8 em `ajuste` e 4 em `avaliacao`; 37 arquivos gerados.
+- Segurança metodológica: somente dados inventados, marca `SEM VALIDADE`, sem imagens reais ou documentos oficiais.
+- Resultados: 9 testes aprovados; Ruff, `pip check` e compilação aprovados; inspeção visual aprovada após correção do campo de data.
+- Relatório: `docs/relatorios/ETAPA-03.md`.
+
 ## Próxima ação
 
-A Etapa 03 — gerador de documentos sintéticos e ground truth — aguarda nova autorização explícita.
+A Etapa 04 — upload e validação de imagem — aguarda nova autorização explícita após a publicação desta etapa.

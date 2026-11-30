@@ -1,0 +1,22 @@
+{
+  "document_id": "doc-012",
+  "fields": {
+    "cpf": "900.000.012-28",
+    "data_nascimento": "1981-10-08",
+    "filiacao": [
+      "PATRÍCIA FICTÍCIA 12-A",
+      "CÉSAR FICTÍCIO 12-B"
+    ],
+    "nome": "PESSOA FICTÍCIA LUMA 12",
+    "numero_registro_cnh": null,
+    "rg": "FIC-000012"
+  },
+  "generator_version": "0.1.0",
+  "image": "doc-012.png",
+  "layout": "id-ficticio-v1",
+  "reference_text": "DOCUMENTO DE IDENTIFICAÇÃO FICTÍCIO\nSEM VALIDADE\nNOME: PESSOA FICTÍCIA LUMA 12\nCPF: 900.000.012-28\nRG: FIC-000012\nDATA DE NASCIMENTO: 1981-10-08\nFILIAÇÃO 1: PATRÍCIA FICTÍCIA 12-A\nFILIAÇÃO 2: CÉSAR FICTÍCIO 12-B",
+  "schema_version": "1.0",
+  "seed": 20261130,
+  "split": "avaliacao",
+  "variant": "clean"
+}
