@@ -95,4 +95,16 @@
 
 ## Próxima ação
 
-A Etapa 09 — integração do endpoint completo — é a próxima etapa sequencial.
+## Etapa 09 — Integração do endpoint completo
+
+- Status: concluída tecnicamente; gate final autorizado.
+- Entrega: upload JPEG/PNG validado até JSON `1.0` com PaddleOCR em matriz de memória, parser, evidências, avisos e revisão humana obrigatória.
+- Smoke real: HTTP `200` na fixture sintética com quatro campos simples, duas filiações, `tipo_nao_confirmado` e `processing_ms=32.960,32` na execução.
+- Controle: uma inferência por processo; `429` ocupado, `503` motor ausente, `504` timeout e `500` falha interna sanitizada.
+- Resultados: 60 testes aprovados; Ruff, `pip check` e compilação aprovados.
+- Limites: timeout não cancela inferência nativa; spool temporário do multipart pode ocorrer, sem retenção pela aplicação.
+- Relatório: `docs/relatorios/ETAPA-09.md`.
+
+## Próxima ação
+
+A Etapa 10 — experimento e métricas por condição — é a próxima etapa sequencial.

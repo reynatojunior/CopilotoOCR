@@ -8,6 +8,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+
 MODEL_VERSION = "PP-OCRv5"
 LANGUAGE = "pt"
 DEVICE = "cpu"
@@ -132,10 +134,10 @@ class PaddleOCREngine:
         self._load_ms = round((time.perf_counter() - start) * 1000, 2)
         return self._pipeline
 
-    def predict(self, image_path: Path) -> OCRInferenceResult:
+    def _predict(self, image: str | np.ndarray) -> OCRInferenceResult:
         pipeline = self._get_pipeline()
         start = time.perf_counter()
-        results = list(pipeline.predict(str(image_path)))
+        results = list(pipeline.predict(image))
         inference_ms = round((time.perf_counter() - start) * 1000, 2)
         if not results:
             detections: list[OCRDetection] = []
@@ -152,3 +154,11 @@ class PaddleOCREngine:
             inference_ms=inference_ms,
             detections=detections,
         )
+
+    def predict(self, image_path: Path) -> OCRInferenceResult:
+        return self._predict(str(image_path))
+
+    def predict_image(self, image_bgr: np.ndarray) -> OCRInferenceResult:
+        """Executa OCR diretamente na matriz em memória, sem arquivo temporário."""
+
+        return self._predict(image_bgr)

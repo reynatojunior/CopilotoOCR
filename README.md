@@ -4,7 +4,7 @@ Prova de conceito independente para receber imagens sintéticas de documentos, r
 
 ## Estado atual
 
-A Etapa 08 acrescenta validação de CPF/datas e contrato JSON Pydantic ao parser determinístico, pré-processamento OpenCV e motor PaddleOCR local. A integração do pipeline ao endpoint HTTP pertence à Etapa 09.
+A Etapa 09 conecta o upload ao pré-processamento OpenCV, PaddleOCR local, parser e contrato JSON Pydantic. O endpoint retorna extração parcial para revisão humana, com avisos e evidências por campo.
 
 ## Execução local
 
@@ -92,8 +92,13 @@ O contrato separa campos validados de candidatos brutos, inclui evidências (tex
 
 O JSON do script usa escapes Unicode para preservar acentos mesmo em consoles Windows com codificação incompatível.
 
-## Upload na Etapa 04
+## Endpoint completo na Etapa 09
 
-`POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes de qualquer OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG, pixels e orientação EXIF. O arquivo permanece em memória e é fechado ao fim da requisição.
+`POST /v1/documents/extract` recebe `image` via multipart e `side` opcional (`front`, `back` ou `unknown`). Antes do OCR, valida tamanho, MIME declarado contra assinatura real, corrupção, formato JPEG/PNG e pixels. Em seguida aplica EXIF/CLAHE, faz OCR local na matriz em memória e retorna JSON conforme o schema `1.0`, inclusive quando a extração é parcial. O tipo fica `unknown` até ser confirmado e a revisão humana é obrigatória.
 
-Até a integração do OCR ao endpoint na Etapa 09, um upload válido retorna `503` controlado com o resumo técnico da imagem; arquivos inválidos retornam `400`, `415` ou `413` conforme a causa.
+O limite de inferência é uma por processo. Motor ocupado retorna `429`; pesos/motor indisponíveis, `503`; timeout, `504`; falha interna, `500` sem stack trace. O timeout padrão é 90 segundos (`COPILOTO_OCR_TIMEOUT_SECONDS`). O arquivo multipart pode ser temporariamente descarregado em disco pelo framework para uploads maiores e é fechado ao fim da requisição; a aplicação não grava imagem nem resultados. Execute o smoke real:
+
+```powershell
+& .\.venv\Scripts\python.exe -m scripts.smoke_endpoint `
+  --image tests\fixtures\synthetic\ajuste\doc-001.png
+```

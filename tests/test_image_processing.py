@@ -8,6 +8,7 @@ from PIL import Image
 
 from app.image_processing import ImageValidationError, validate_image_bytes
 from app.main import app
+from app.ocr_engine import OCREngineUnavailable
 
 client = TestClient(app)
 
@@ -107,7 +108,11 @@ def test_pixel_limit_is_checked_after_decode() -> None:
     assert raised.value.code == "pixel_limit_exceeded"
 
 
-def test_endpoint_validates_upload_then_reports_engine_unavailable() -> None:
+def test_endpoint_validates_upload_then_reports_engine_unavailable(monkeypatch) -> None:
+    def unavailable(_image):
+        raise OCREngineUnavailable("detalhe interno não deve aparecer na resposta")
+
+    monkeypatch.setattr("app.main.ocr_engine.predict_image", unavailable)
     response = client.post(
         "/v1/documents/extract?side=front",
         files={"image": ("synthetic.png", _image_bytes(), "image/png")},
@@ -115,11 +120,8 @@ def test_endpoint_validates_upload_then_reports_engine_unavailable() -> None:
 
     assert response.status_code == 503
     detail = response.json()["detail"]
-    assert detail["code"] == "ocr_not_implemented"
-    assert detail["side"] == "front"
-    assert detail["image"]["format"] == "PNG"
-    assert detail["image"]["width"] == 32
-    assert "raw_text" not in detail
+    assert detail["code"] == "ocr_engine_unavailable"
+    assert "detalhe interno" not in str(detail)
 
 
 def test_endpoint_rejects_mime_mismatch() -> None:

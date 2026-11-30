@@ -26,6 +26,7 @@ class Settings:
     port: int = _int_env("COPILOTO_OCR_PORT", 8000)
     max_image_bytes: int = _int_env("COPILOTO_OCR_MAX_IMAGE_BYTES", 10 * 1024 * 1024)
     max_image_pixels: int = _int_env("COPILOTO_OCR_MAX_IMAGE_PIXELS", 20_000_000)
+    ocr_timeout_seconds: int = _int_env("COPILOTO_OCR_TIMEOUT_SECONDS", 90)
     ocr_engine_name: str = "paddleocr"
 
 

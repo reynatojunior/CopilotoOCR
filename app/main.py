@@ -1,13 +1,51 @@
-"""Aplicação FastAPI mínima do CoPilotoOCR."""
+"""API local de upload, OCR e extração com revisão humana."""
 
+import asyncio
 import importlib.util
+import threading
+import time
 from typing import Literal
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
 
 from app.config import settings
+from app.extraction_contract import build_extraction_response
+from app.field_parser import parse_fields
+from app.image_preprocessing import decode_image_bytes, preprocess_image
 from app.image_processing import ImageValidationError, validate_image_bytes
-from app.schemas import HealthResponse, ImageValidationSummary, OCREngineStatus
+from app.ocr_engine import OCREngineUnavailable, PaddleOCREngine
+from app.schemas import ExtractionResponse, HealthResponse, OCREngineStatus
+
+ocr_engine = PaddleOCREngine()
+inference_guard = threading.BoundedSemaphore(value=1)
+
+
+class OCRBusy(RuntimeError):
+    """Outra inferência ainda utiliza o motor local."""
+
+
+def _run_extraction(data: bytes, side: Literal["front", "back", "unknown"]) -> ExtractionResponse:
+    if not inference_guard.acquire(blocking=False):
+        raise OCRBusy
+    try:
+        start = time.perf_counter()
+        image_bgr, orientation_applied = decode_image_bytes(data)
+        processed = preprocess_image(image_bgr)
+        transformations = processed.metadata.transformations.copy()
+        if orientation_applied:
+            transformations.insert(0, "exif_transpose")
+        inference = ocr_engine.predict_image(processed.image_bgr)
+        parsed = parse_fields(inference.detections)
+        return build_extraction_response(
+            parsed,
+            side=side,
+            width=processed.metadata.output_width,
+            height=processed.metadata.output_height,
+            processing_ms=round((time.perf_counter() - start) * 1000, 2),
+            transformations=transformations,
+        )
+    finally:
+        inference_guard.release()
 
 
 def detect_ocr_engine() -> OCREngineStatus:
@@ -53,16 +91,16 @@ def health() -> HealthResponse:
     )
 
 
-@app.post("/v1/documents/extract", tags=["documents"])
+@app.post("/v1/documents/extract", response_model=ExtractionResponse, tags=["documents"])
 async def extract_document(
     image: UploadFile = File(...),
     side: Literal["front", "back", "unknown"] = Query("unknown"),
-) -> None:
-    """Valida o upload; a inferência OCR será conectada em etapas posteriores."""
+) -> ExtractionResponse:
+    """Valida e processa imagem sem reter upload ou resultados em disco."""
 
     try:
         data = await image.read(settings.max_image_bytes + 1)
-        validated = validate_image_bytes(
+        validate_image_bytes(
             data,
             image.content_type,
             max_image_bytes=settings.max_image_bytes,
@@ -76,24 +114,28 @@ async def extract_document(
     finally:
         await image.close()
 
-    summary = ImageValidationSummary(
-        format=validated.format,
-        mime_type=validated.mime_type,
-        width=validated.width,
-        height=validated.height,
-        pixels=validated.pixels,
-        exif_orientation=validated.exif_orientation,
-        exif_transposed=validated.exif_transposed,
-    )
-    engine = detect_ocr_engine()
-    raise HTTPException(
-        status_code=503,
-        detail={
-            "code": "ocr_engine_unavailable" if not engine.available else "ocr_not_implemented",
-            "message": (
-                "upload validado, mas a inferência OCR ainda não está disponível nesta etapa"
-            ),
-            "side": side,
-            "image": summary.model_dump(),
-        },
-    )
+    try:
+        return await asyncio.wait_for(
+            asyncio.to_thread(_run_extraction, data, side),
+            timeout=settings.ocr_timeout_seconds,
+        )
+    except OCRBusy as exc:
+        raise HTTPException(
+            status_code=429,
+            detail={"code": "ocr_busy", "message": "motor OCR ocupado; tente novamente"},
+        ) from exc
+    except OCREngineUnavailable as exc:
+        raise HTTPException(
+            status_code=503,
+            detail={"code": "ocr_engine_unavailable", "message": "motor OCR local indisponível"},
+        ) from exc
+    except TimeoutError as exc:
+        raise HTTPException(
+            status_code=504,
+            detail={"code": "ocr_timeout", "message": "tempo limite do OCR excedido"},
+        ) from exc
+    except Exception as exc:
+        raise HTTPException(
+            status_code=500,
+            detail={"code": "ocr_processing_error", "message": "falha ao processar imagem"},
+        ) from exc
